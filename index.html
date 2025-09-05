@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Кроссовки для тру игроков</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      padding: 20px;
+      background: linear-gradient(135deg, #2c2c2c, #5555aa, #aaaaee);
+      color: #fff;
+    }
+    h2 { text-align: center; font-family: 'Permanent Marker', cursive; font-size: 50px; margin-bottom: 30px; }
+    .product { position: relative; border: 3px dashed #ff0055; border-radius: 25px; padding: 20px; margin: 25px auto; background: rgba(0,0,0,0.75); text-align: center; max-width: 300px; transition: transform 0.3s, box-shadow 0.3s; overflow: hidden; }
+    .product:hover { transform: scale(1.08) rotate(-2deg); box-shadow: 0 0 20px #ff00ff, 0 0 30px #00ffff, 0 0 40px #ffdd00; }
+    img { max-width: 250px; margin-bottom: 15px; border: 3px solid #ffdd00; border-radius: 20px; box-shadow: 0 0 10px #ff00ff, 0 0 15px #00ffff; }
+    h3 { font-family: 'Permanent Marker', cursive; font-size: 26px; margin-bottom: 12px; }
+    select, button { margin-top: 10px; padding: 10px; border-radius: 15px; font-weight: bold; border: none; cursor: pointer; outline: none; font-size: 16px; }
+    select { background: #222; color: #fff; }
+    button { background: linear-gradient(45deg, #ff0055, #ffdd00, #00ffff); color: #000; transition: 0.3s; position: relative; z-index: 1; box-shadow: 0 0 5px #ff00ff, 0 0 10px #00ffff; }
+    button:hover { transform: scale(1.15) rotate(-2deg); box-shadow: 0 0 15px #ff00ff, 0 0 25px #00ffff, 0 0 35px #ffdd00; }
+
+    /* Модальное окно */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 999;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      background-color: rgba(0,0,0,0.8);
+      justify-content: center; align-items: center;
+    }
+    .modal-content {
+      background: #222;
+      padding: 20px;
+      border-radius: 20px;
+      max-width: 400px;
+      text-align: center;
+      color: #fff;
+      box-shadow: 0 0 20px #ff00ff, 0 0 30px #00ffff;
+    }
+    .modal button { margin: 10px; }
+  </style>
+</head>
+<body>
+
+<h2>👟 Кроссовки для тру игроков</h2>
+
+<div class="product">
+  <img src="https://img.joomcdn.net/f7393654f2a15c6213758c604bdc63a1fe217e42_1024_1024.jpeg" alt="Jeremy Scott">
+  <h3>Jeremy Scott</h3>
+  <label>Размер (EU):
+    <select id="size1"><option>40</option><option>41</option><option>42</option><option>43</option><option>44</option></select>
+  </label>
+  <button onclick="openModal('Jeremy Scott', 'size1')">Заказать</button>
+</div>
+
+<div class="product">
+  <img src="https://kursk.streetfoot.ru/wp-content/uploads/2024/05/new-balance-xc-72-chernye-s-belym-zamsha-nubuk-muzhskie-zhenskie-40-44.jpg" alt="New Balance 72">
+  <h3>New Balance 72</h3>
+  <label>Размер (EU):
+    <select id="size2"><option>40</option><option>41</option><option>42</option><option>43</option><option>44</option></select>
+  </label>
+  <button onclick="openModal('New Balance 72', 'size2')">Заказать</button>
+</div>
+
+<div class="product">
+  <img src="https://basket-12.wbbasket.ru/vol1687/part168752/168752346/images/big/1.webp" alt="Air Force Nike">
+  <h3>Air Force Nike</h3>
+  <label>Размер (EU):
+    <select id="size3"><option>40</option><option>41</option><option>42</option><option>43</option><option>44</option></select>
+  </label>
+  <button onclick="openModal('Air Force Nike', 'size3')">Заказать</button>
+</div>
+
+<div class="product">
+  <img src="https://st-cdn.tsum.com/sig/9bd534615fcc383fc6d7c02098842f97/width/763/i/6b/74/df/7f/6b74df7f-7acd-380c-84c1-3d52e2eeecb0.jpg" alt="Balenciaga Track">
+  <h3>Balenciaga Track</h3>
+  <label>Размер (EU):
+    <select id="size4"><option>40</option><option>41</option><option>42</option><option>43</option><option>44</option></select>
+  </label>
+  <button onclick="openModal('Balenciaga Track', 'size4')">Заказать</button>
+</div>
+
+<!-- Модальное окно -->
+<div id="modal" class="modal">
+  <div class="modal-content">
+    <h3>Подтвердите заказ</h3>
+    <p id="order-text"></p>
+    <button onclick="confirmOrder()">✅ Подтвердить</button>
+    <button onclick="closeModal()">❌ Отмена</button>
+  </div>
+</div>
+
+<script>
+let currentOrder = {};
+
+function openModal(product, sizeId) {
+  const size = document.getElementById(sizeId).value;
+  const comment = prompt("Введите комментарий к заказу (можно оставить пустым):") || "";
+  currentOrder = { product: product, size: size, text: comment };
+  document.getElementById("order-text").innerText =
+    `Товар: ${product}\nРазмер: ${size}\nКомментарий: ${comment || "—"}`;
+  document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("modal").style.display = "none";
+  currentOrder = {};
+}
+
+function confirmOrder() {
+  if (!currentOrder.product) return;
+  Telegram.WebApp.sendData(JSON.stringify(currentOrder));
+  alert(`✅ Ваш заказ на ${currentOrder.product} размер ${currentOrder.size} отправлен владельцу!`);
+  closeModal();
+}
+</script>
+
+</body>
+</html>
+
+
+
+
